@@ -20,7 +20,7 @@ This includes:
 
 * `kopia` or `KopiaUI` running interactively on in scripts,
 * running as a scheduled background tasks (e.g. using `crontab`),
-* running in server mode either as the current user or system-wide daemon (e.g. using `systemd`),
+* running ~~in server mode~~ the Repository Server either as the current user or system-wide daemon (e.g. using `systemd`),
 * running in Docker containers and similar.
 
 Also note, that after the upgrade, kopia v0.8 and earlier will not be able to open the repository anymore. Once upgraded all new v0.9 features will be supported except password change, which is only

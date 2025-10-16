@@ -129,7 +129,7 @@ For more information on the `checkpoint interval`, please refer to the [command-
 
 #### What is a Kopia Repository Server?
 
-See the [Kopia Repository Server help docs](../repository-server) for more information.
+See the [Kopia Repository Server documentation](../repository-server) for more information.
 
 #### KopiaUI and Multiple Repositories
 

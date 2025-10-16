@@ -16,7 +16,7 @@ weight: 10
 * [Regular Automatic Maintenance of Repositories](#regular-automatic-maintenance-of-repositories)
 * [Caching](#caching)
 * [Both Command Line and Graphical User Interfaces](#both-command-line-and-graphical-user-interfaces)
-* [Optional Server Mode with API Support to Centrally Manage Backups of Multiple Machines](#optional-server-mode-with-api-support-to-centrally-manage-backups-of-multiple-machines)
+* [Repository Server with API Support to Centrally Manage Backups of Multiple Machines (optional)](#repository-server-with-api-support-to-centrally-manage-backups-of-multiple-machines)
 * [Speed](#speed)
 
 ### Backup Files and Directories Using Snapshots
@@ -126,9 +126,9 @@ Kopia has a rich [command-line interface](../installation/#two-variants-of-kopia
 
 Do not want to use command-line? No problem. Kopia also comes with a [powerful official graphical user interface](../installation/#two-variants-of-kopia) that allows you to easily create/connect to repositories, manage snapshots and policies, and restore data as needed.
 
-### Optional Server Mode with API Support to Centrally Manage Backups of Multiple Machines
+### Repository Server with API Support to Centrally Manage Backups of Multiple Machines
 
-Kopia is designed to backup individual machines and you absolutely do not need a server to run Kopia. If you have a handful of machines, you can install and use Kopia on each of them individually, no problem. At the same time, Kopia can also be run in [server mode](../faqs/#what-is-a-kopia-repository-server) for those that are looking to centrally manage backups of multiple machines, in which case the Kopia server exposes an API that can be used to build client tools to do things like trigger snapshots, get client status, and access snapshotted data. Kopia's server mode makes it incredibly easy to centrally manage backups of multiple computers.
+Kopia is designed to backup individual machines. You do not need a server to run Kopia. If you have a handful of machines, you can install and use Kopia on each of them individually, no problem. But Kopia also provide a  [Repository Server](../faqs/#what-is-a-kopia-repository-server) for those that are looking to centrally manage backups of multiple machines. The Repository Server provides user management and access control and  exposes an API. The API can be used to build client tools, e.g. to trigger snapshots, get client status or access snapshotted data. The [Repository Server documentation](../repository-server) provides more information. 
 
 ### Speed
 

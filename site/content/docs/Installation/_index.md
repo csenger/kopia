@@ -12,7 +12,7 @@ Kopia is a standalone binary and can be used through a command-line interface (C
 
 * If you want to use Kopia via GUI, you will install `KopiaUI`, the name of the Kopia GUI. The installer for KopiaUI comes with the `kopia` binary and a graphical user interface called `KopiaUI` - a wrapper for the `kopia` binary. `KopiaUI` runs the `kopia` binary and associated commands as necessary, so you do not need to use the command-line interface. 
 
-> NOTE: `KopiaUI` is available both as a web-based application and a desktop application. The web-based application is available when you run Kopia in [server mode](../features/#optional-server-mode-with-api-support-to-centrally-manage-backups-of-multiple-machines). For users who will be using Kopia to backup their individual machines and not running Kopia in server mode, you will use the desktop application. If you do not understand Kopia server mode, do not worry; download `KopiaUI` from the [links below](#kopia-download-links), and you will get the desktop application by default.
+> NOTE: `KopiaUI` is available both as a web-based application and a desktop application. The web-based application is available when you run [a Kopia Repository Server](../features/#repository-server-with-api-support-to-centrally-manage-backups-of-multiple-machines). Usually, users will backup their individual machines without a Repository Server. It is enough to download `KopiaUI` from the [links below](#kopia-download-links), and you will get the desktop application by default.
 
 Both the CLI and GUI versions of Kopia use the same `kopia` binary, so you are getting the same features regardless of which variant you decide to go with (since the `kopia` binary is the workhorse). However, some advanced features are available through CLI but have not yet been added to `KopiaUI`. Right now, `KopiaUI` allows you to access all the essential features of Kopia that are required to backup/restore data: create and connect to repositories (including encryption), set policies (including compression, scheduling automatic snapshots, and snapshot retention), create snapshots, restore snapshots, automatically run maintenance, and install Kopia updates. If you use `KopiaUI` and you want access to advanced features that are not yet available in `KopiaUI`, you can easily run the commands for those features via CLI by calling the `kopia` binary that comes with `KopiaUI`. In other words, using Kopia GUI does not restrict you from using Kopia CLI as well.
 
@@ -252,7 +252,7 @@ For more information on ports, see the [FreeBSD Handbook](https://docs.freebsd.o
 
 ### Docker Images
 
-Kopia provides pre-built Docker container images for `amd64`, `arm64` and `arm` on [DockerHub](https://hub.docker.com/r/kopia/kopia).
+Kopia provides pre-built Docker images for `amd64`, `arm64` and `arm` on [DockerHub](https://hub.docker.com/r/kopia/kopia).
 
 The following tags are available:
 
@@ -286,11 +286,11 @@ $ docker run -e KOPIA_PASSWORD \
     -v /path/to/tmp/dir:/tmp:shared \
 ```
 
-In addition to creating the docker container with *docker run*, the following docker-compose provides an example for setting up a minimal container in [server mode](../features/#optional-server-mode-with-api-support-to-centrally-manage-backups-of-multiple-machines) including the web interface. You can access the interface via http://localhost:51515 or at the server's IP address after starting the container.  
+#### Repository Server
 
->NOTE Kopia provides a vast of parameters to configure the container. Please check our [docker-compose](https://github.com/kopia/kopia/blob/master/tools/docker/docker-compose.yml) for more details.
+In addition to creating the docker container with *docker run*, the following docker-compose.yml provides a minimal example to run a Repository Server. The example uses '--insecure', which is not recommended. You can find details how to configure and use it in the [Repository Server documentation](../repository-server). We also have a more detailed [docker-compose.yml on github](https://github.com/kopia/kopia/blob/master/tools/docker/docker-compose.yml). The Kopia environment variables the Docker image overrides can be found in the [Dockerfile](https://github.com/kopia/kopia/blob/master/tools/docker/Dockerfile).
 
-```shell
+```yaml
 version: '3.7'
 services:
     kopia:
@@ -326,9 +326,7 @@ services:
             - /path/to/tmp/dir:/tmp:shared
 ```
 
-Because the Docker environment uses random hostnames for its containers, it is recommended to explicitly set them using `hostname`. The name will be persisted in a configuration file and used afterwards.
-
->NOTE Kopia within a container overrides default values of some environment variables, see our [dockerfile](https://github.com/kopia/kopia/blob/master/tools/docker/Dockerfile) for more details.
+Docker uses random hostnames for containers. It is recommended to explicitly set the hostname using `hostname:` like in this example.
 
 ### Verifying package integrity
 
