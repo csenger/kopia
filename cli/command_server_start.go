@@ -5,7 +5,6 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	stderrors "errors"
-	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -358,7 +357,7 @@ func (c *commandServerStart) getAuthenticator(ctx context.Context) (auth.Authent
 		randomPassword := hex.EncodeToString(b)
 
 		// print it to the stderr bypassing any log file so that the user or calling process can connect
-		fmt.Fprintln(c.out.stderr(), "SERVER PASSWORD:", randomPassword) //nolint:errcheck
+		log(ctx).Infoln("SERVER PASSWORD:", randomPassword) //nolint:errcheck
 
 		authenticators = append(authenticators, auth.AuthenticateSingleUser(c.sf.serverUsername, randomPassword))
 	}
@@ -376,7 +375,7 @@ func (c *commandServerStart) getAuthenticator(ctx context.Context) (auth.Authent
 		randomPassword := hex.EncodeToString(b)
 
 		// print it to the stderr bypassing any log file so that the user or calling process can connect
-		fmt.Fprintln(c.out.stderr(), "SERVER CONTROL PASSWORD:", randomPassword) //nolint:errcheck
+		log(ctx).Infoln("SERVER CONTROL PASSWORD:", randomPassword) //nolint:errcheck
 
 		authenticators = append(authenticators, auth.AuthenticateSingleUser(c.serverControlUsername, randomPassword))
 	}

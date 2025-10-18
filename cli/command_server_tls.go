@@ -87,6 +87,7 @@ func (c *commandServerStart) maybeGenerateTLS(ctx context.Context) error {
 	}
 
 	fingerprint := sha256.Sum256(cert.Raw)
+	log(ctx).Infof("XXX Kopia from branch for #4693 XXX")
 	log(ctx).Infof("SERVER CERT SHA256: %v", hex.EncodeToString(fingerprint[:]))
 
 	log(ctx).Infof("writing TLS certificate to %v", c.serverStartTLSCertFile)
@@ -140,6 +141,8 @@ func (c *commandServerStart) startServerWithOptionalTLSAndListener(ctx context.C
 		}
 
 		fingerprint := sha256.Sum256(cert.Raw)
+		log(ctx).Infof("XXX Kopia from branch for #4693 XXX")
+
 		log(ctx).Infof("SERVER CERT SHA256: %v", hex.EncodeToString(fingerprint[:]))
 
 		if c.serverStartTLSPrintFullServerCert {
